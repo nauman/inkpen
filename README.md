@@ -77,7 +77,7 @@ editor = Inkpen::Editor.new(
   name: "post[body]",
   value: @post.body,
   toolbar: :floating,
-  extensions: [:bold, :italic, :link, :heading, :mentions],
+  extensions: [:bold, :italic, :link, :heading, :mention],
   placeholder: "Write your post..."
 )
 ```
@@ -85,7 +85,7 @@ editor = Inkpen::Editor.new(
 ### In Views (ERB)
 
 ```erb
-<%= tag.div editor.data_attributes do %>
+<%= tag.div **editor.data_attributes do %>
   <%= hidden_field_tag editor.input_name, editor.value %>
   <div class="inkpen-editor" style="<%= editor.style_attributes %>"></div>
 <% end %>
